@@ -1,0 +1,21 @@
+# OS
+.DS_Store
+
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+project.xcworkspace/xcuserdata/
+
+# Generated project (regenerate with: xcodegen generate)
+*.xcodeproj
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# App files (simulator data, local dev)
+*.hmap
+*.ipa
+*.dSYM.zip

@@ -1,0 +1,48 @@
+name: MTGWishlist
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+targets:
+  MTGWishlist:
+    type: application
+    platform: iOS
+    sources:
+      - MTGWishlist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.mtgwishlist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ENABLE_PREVIEWS: YES
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+
+  MTGWishlistTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - MTGWishlistTests
+    dependencies:
+      - target: MTGWishlist
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  MTGWishlist:
+    build:
+      targets:
+        MTGWishlist: all
+    run:
+      config: Debug
+    test:
+      targets:
+        - MTGWishlistTests
