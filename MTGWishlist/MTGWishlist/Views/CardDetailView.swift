@@ -1,8 +1,17 @@
 import SwiftUI
+import SwiftData
 
 struct CardDetailView: View {
     let card: CardDisplay
+    /// Pass `true` when this card is already on the wishlist (e.g. opened from
+    /// the Wishlist tab) so the toolbar shows "Remove" instead of "Add".
+    var isOnWishlist: Bool = false
+
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+
     @State private var showAddSheet = false
+    @State private var showRemoveConfirm = false
 
     var body: some View {
         ScrollView {
@@ -61,15 +70,39 @@ struct CardDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    showAddSheet = true
-                } label: {
-                    Label("Add", systemImage: "plus.circle.fill")
+                if isOnWishlist {
+                    Button(role: .destructive) {
+                        showRemoveConfirm = true
+                    } label: {
+                        Label("Remove", systemImage: "trash")
+                            .foregroundStyle(.red)
+                    }
+                } else {
+                    Button {
+                        showAddSheet = true
+                    } label: {
+                        Label("Add", systemImage: "plus.circle.fill")
+                    }
                 }
             }
         }
         .sheet(isPresented: $showAddSheet) {
             AddToWishlistSheet(card: card)
         }
+        .confirmationDialog(
+            "Remove \"\(card.name)\"?",
+            isPresented: $showRemoveConfirm,
+            titleVisibility: .visible
+        ) {
+            Button("Remove from Wishlist", role: .destructive) {
+                removeFromWishlist()
+            }
+            Button("Cancel", role: .cancel) {}
+        }
+    }
+
+    private func removeFromWishlist() {
+        WishlistStore.deleteCard(scryfallID: card.id, context: context)
+        dismiss()
     }
 }

@@ -6,7 +6,7 @@ struct ScryfallSearchResponse: Decodable {
     let data: [ScryfallCard]
 }
 
-struct ScryfallCard: Decodable, Hashable {
+struct ScryfallCard: Decodable, Hashable, Identifiable {
     let id: String
     let name: String
     let set: String          // set code, e.g. "fdn"
